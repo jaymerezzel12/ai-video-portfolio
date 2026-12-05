@@ -1,5 +1,29 @@
 window.portfolioProjects = [
   {
+    "id": "3d-golden-hour",
+    "title": "3D Story — Golden Hour",
+    "originalName": "m1442582401171368_6gBNDfDK2R0.mp4",
+    "category": "Animation",
+    "subcategory": "Story Animation",
+    "source": "Google Drive",
+    "fileId": "1zg2ipjTvrSoWEeivv3kRimE0r20irkSy",
+    "thumbnail": "https://lh3.googleusercontent.com/d/1zg2ipjTvrSoWEeivv3kRimE0r20irkSy=w1080",
+    "alt": "3D animated character backlit by a warm golden-hour sun flare",
+    "description": "A cinematic 3D story opening on a glowing golden-hour shot, with soft light and an emotional, film-like mood."
+  },
+  {
+    "id": "3d-black-week",
+    "title": "Pixar-Style 3D Ad — Black Week",
+    "originalName": "m1135392192212516_T-gY45nq3s0.mp4",
+    "category": "Animation",
+    "subcategory": "Product Story",
+    "source": "Google Drive",
+    "fileId": "1ZI8bRH8M8lS0GKgix5mtLT5OjfSvvjbg",
+    "thumbnail": "https://lh3.googleusercontent.com/d/1ZI8bRH8M8lS0GKgix5mtLT5OjfSvvjbg=w1080",
+    "alt": "Pixar-style 3D woman with binoculars on a rooftop above an old town, under a German Black Week offer banner",
+    "description": "A playful German-language Pixar-style ad that pairs a funny story hook with a bold Black Week offer."
+  },
+  {
     "id": "vitalkraut-drama-pj2",
     "title": "Vitalkraut 3D Story — PJ2",
     "originalName": "PJ 2_VITALKRAUT.mp4",
@@ -94,6 +118,18 @@ window.portfolioProjects = [
     "thumbnail": "https://lh3.googleusercontent.com/d/1z6wUIzw3UZPUif6UZraWHbS_dV5hoRJk=w1080",
     "alt": "VSL presenter in a white coat speaking with her eyes closed",
     "description": "A direct-response VSL that builds trust through a calm presenter, steady pacing, and clear story beats."
+  },
+  {
+    "id": "ai-drama-hallway",
+    "title": "AI Drama Ad — Hallway Scene",
+    "originalName": "m30481835408083193_KKT8A5GSiUI.mp4",
+    "category": "AI Drama",
+    "subcategory": "Branded Narrative",
+    "source": "Google Drive",
+    "fileId": "1eZpkonIgVOc9gxkxdPoYlIFIVdBs7ln8",
+    "thumbnail": "https://lh3.googleusercontent.com/d/1eZpkonIgVOc9gxkxdPoYlIFIVdBs7ln8=w1080",
+    "alt": "Woman in a black dress in an apartment hallway with two men in suits",
+    "description": "A tense, photoreal AI drama set in a narrow hallway, built on staging, glances, and a slow reveal."
   },
   {
     "id": "ai-drama-64",
