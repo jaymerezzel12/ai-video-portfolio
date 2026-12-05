@@ -1,169 +1,139 @@
 (function () {
   const projects = window.portfolioProjects || [];
-  const projectById = new Map(projects.map((project) => [project.id, project]));
-  const workGrid = document.getElementById("work-grid");
-  const filters = document.getElementById("filters");
-  const projectCount = document.getElementById("project-count");
-  const videoModal = document.getElementById("video-modal");
-  const contactModal = document.getElementById("contact-modal");
-  const nav = document.getElementById("site-nav");
-  const navToggle = document.querySelector(".nav-toggle");
-  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
-  const navSections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  const $ = (id) => document.getElementById(id);
+  const player = $("player");
+  const contact = $("contact-sheet");
+  const menu = $("menu");
+  const burger = document.querySelector(".burger");
+  const slug = (p) => (p.originalName || p.id).replace(/\.(mp4|mov)$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".mp4";
+  const pad = (n) => String(n).padStart(2, "0");
 
-  function setActiveNav(sectionId) {
-    navLinks.forEach((link) => {
-      const active = link.getAttribute("href") === `#${sectionId}`;
-      link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
+  /* work grid */
+  function renderGrid(cat) {
+    const list = cat === "all" ? projects : projects.filter((p) => p.category === cat);
+    $("grid").innerHTML = list.length
+      ? list.map((p, i) => `<button class="card" type="button" data-id="${p.id}" aria-label="Play ${p.title}"><div class="card-media"><img src="${p.thumbnail}" alt="${p.alt}" loading="lazy"><span class="hud hud-tl">#${pad(i + 1)}</span><span class="hud hud-tr">9:16</span></div><div class="card-info"><p class="card-file">${slug(p)}</p><strong class="card-title">${p.title}</strong></div></button>`).join("")
+      : '<p class="empty">// new renders on the way</p>';
   }
-
-  let pointerFrame = 0;
-  document.addEventListener("pointermove", (event) => {
-    if (pointerFrame) return;
-    pointerFrame = requestAnimationFrame(() => {
-      document.body.style.setProperty("--pointer-x", `${event.clientX}px`);
-      document.body.style.setProperty("--pointer-y", `${event.clientY}px`);
-      pointerFrame = 0;
-    });
-  }, { passive: true });
-
-  function workCard(project) {
-    return `<button class="work-card" type="button" data-project-id="${project.id}" aria-label="Play ${project.title}">
-      <div class="work-card-media"><img src="${project.thumbnail}" alt="${project.alt}" loading="lazy"></div>
-      <div class="work-card-copy"><p>${project.category} / ${project.subcategory}</p><h3>${project.title}</h3></div>
-    </button>`;
-  }
-
-  function renderWork(category) {
-    const visible = category === "All" ? projects : projects.filter((project) => project.category === category);
-    workGrid.innerHTML = visible.length ? visible.map(workCard).join("") : '<p class="work-empty">New work is on the way.</p>';
-    projectCount.textContent = `${String(visible.length).padStart(2, "0")} project${visible.length === 1 ? "" : "s"}`;
-  }
-
   function renderFilters() {
-    const categories = ["All", ...new Set(projects.map((project) => project.category))];
-    filters.innerHTML = categories.map((category, index) => `<button class="filter-button${index === 0 ? " active" : ""}" type="button" data-filter="${category}" aria-pressed="${index === 0}">${category}</button>`).join("");
+    const cats = ["all", ...new Set(projects.map((p) => p.category))];
+    $("filters").innerHTML = cats.map((c, i) => {
+      const n = c === "all" ? projects.length : projects.filter((p) => p.category === c).length;
+      const label = c === "all" ? "all" : c.toLowerCase().replace(/\s+/g, "-");
+      return `<button class="filter" type="button" role="tab" data-cat="${c}" aria-selected="${i === 0}">${label}<b>${n}</b></button>`;
+    }).join("");
   }
 
-  function openVideo(projectId) {
-    const project = projectById.get(projectId);
-    if (!project) return;
-    document.getElementById("video-frame").innerHTML = `<iframe src="https://drive.google.com/file/d/${project.fileId}/preview" title="${project.title}" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>`;
-    document.getElementById("video-category").textContent = `${project.category} / ${project.subcategory}`;
-    document.getElementById("video-title").textContent = project.title;
-    document.getElementById("video-description").textContent = project.description;
-    document.getElementById("video-source").href = `https://drive.google.com/file/d/${project.fileId}/view`;
-    videoModal.showModal();
-    document.body.classList.add("modal-open");
+  /* timeline */
+  function renderTimeline() {
+    const cats = [...new Set(projects.map((p) => p.category))];
+    const shown = cats.slice(0, 4);
+    const rows = shown.map((c, r) => {
+      const clips = projects.filter((p) => p.category === c);
+      return `<div class="track"><span class="track-label">V${shown.length - r}</span><div class="track-lane">${clips.map((p, i) => `<button class="clipbar${i % 2 ? " alt" : ""}" type="button" data-id="${p.id}" title="${p.title}">${slug(p)}</button>`).join("")}</div></div>`;
+    }).join("");
+    $("tracks").insertAdjacentHTML("beforeend", rows + '<div class="track track-audio"><span class="track-label">A1</span><div class="track-lane"><div class="wave"></div></div></div>');
+    $("ruler").innerHTML = Array.from({ length: 8 }, (_, i) => `<span>00:00:${pad(i * 4)}:00</span>`).join("");
   }
 
-  function closeModal(modal) {
-    if (!modal || !modal.open) return;
-    modal.close();
-    if (modal === videoModal) document.getElementById("video-frame").innerHTML = "";
-    if (!document.querySelector("dialog[open]")) document.body.classList.remove("modal-open");
+  /* viewer */
+  const featured = (window.featuredProjectIds || []).map((id) => byId.get(id)).filter(Boolean);
+  const reel = [...featured, ...projects.filter((p) => !featured.includes(p))].slice(0, 5);
+  let current = 0;
+  let timer;
+  function show(i) {
+    if (!reel.length) return;
+    current = (i + reel.length) % reel.length;
+    const p = reel[current];
+    const img = $("viewer-img");
+    img.style.opacity = 0;
+    setTimeout(() => { img.src = p.thumbnail; img.alt = p.alt; img.style.opacity = 1; }, 180);
+    $("viewer").dataset.id = p.id;
+    $("viewer-title").textContent = p.title;
+    $("viewer-file").textContent = slug(p);
+    document.querySelectorAll("#viewer-dots button").forEach((b, k) => b.classList.toggle("on", k === current));
+  }
+  function startReel() { clearInterval(timer); timer = setInterval(() => show(current + 1), 3500); }
+  $("viewer-dots").innerHTML = reel.map((p, i) => `<button type="button" data-slide="${i}" aria-label="Show ${p.title}"></button>`).join("");
+
+  /* timecodes + typing */
+  const t0 = performance.now();
+  function tick() {
+    const ms = performance.now() - t0;
+    const s = Math.floor(ms / 1000), f = Math.floor((ms % 1000) / 1000 * 24);
+    $("tc").textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
+    $("viewer-tc").textContent = `${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
+    requestAnimationFrame(tick);
+  }
+  const commands = ["render --style cinematic --brand yours", "cut --hook 0.8s --pace tight", "export --format 9:16 --captions on"];
+  function type(ci = 0, ch = 0, del = false) {
+    const el = $("typed"), cmd = commands[ci];
+    el.textContent = cmd.slice(0, ch);
+    if (!del && ch < cmd.length) return setTimeout(() => type(ci, ch + 1), 45);
+    if (!del) return setTimeout(() => type(ci, ch, true), 1600);
+    if (ch > 0) return setTimeout(() => type(ci, ch - 1, true), 18);
+    setTimeout(() => type((ci + 1) % commands.length, 0), 300);
   }
 
-  function renderStage() {
-    const featured = (window.featuredProjectIds || []).map((id) => projectById.get(id)).filter(Boolean);
-    const picks = [...featured, ...projects.filter((project) => !featured.includes(project))].slice(0, 3);
-    document.querySelectorAll("[data-stage]").forEach((card) => {
-      const project = picks[Number(card.dataset.stage)];
-      if (!project) { card.hidden = true; return; }
-      card.dataset.projectId = project.id;
-      card.setAttribute("aria-label", `Play ${project.title}`);
-      const img = card.querySelector("img");
-      img.src = project.thumbnail;
-      img.alt = project.alt;
-      const label = card.querySelector(".stage-tag") || card.querySelector(":scope > span");
-      if (label) label.textContent = card.dataset.stage === "0" ? `Featured / ${project.title}` : project.category;
-    });
+  /* dialogs */
+  function open(d) { d.showModal(); document.body.classList.add("locked"); }
+  function close(d) { if (d && d.open) d.close(); }
+  function play(id) {
+    const p = byId.get(id);
+    if (!p) return;
+    $("frame").innerHTML = `<iframe src="https://drive.google.com/file/d/${p.fileId}/preview" title="${p.title}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    $("player-file").textContent = slug(p);
+    $("player-cat").textContent = `${p.category.toLowerCase()} / ${p.subcategory.toLowerCase()}`;
+    $("player-title").textContent = p.title;
+    $("player-desc").textContent = p.description;
+    $("player-link").href = `https://drive.google.com/file/d/${p.fileId}/view`;
+    open(player);
   }
 
   renderFilters();
-  renderWork("All");
-  renderStage();
-  const total = String(projects.length).padStart(2, "0");
-  document.getElementById("hero-project-count").textContent = total;
-  document.getElementById("work-summary").textContent = `Explore ${projects.length} projects spanning performance ads, UGC, VSL storytelling, AI drama, and stylized animation.`;
+  renderGrid("all");
+  renderTimeline();
+  show(0);
+  startReel();
+  requestAnimationFrame(tick);
+  type();
+  $("count-hero").textContent = pad(projects.length);
+  $("work-sub").textContent = `${projects.length} renders across AI drama, animation, UGC, and VSLs. Click any clip to watch.`;
 
-  document.addEventListener("click", (event) => {
-    const projectElement = event.target.closest("[data-project-id]");
-    if (projectElement) openVideo(projectElement.dataset.projectId);
-
-    const filterButton = event.target.closest("[data-filter]");
-    if (filterButton) {
-      document.querySelectorAll("[data-filter]").forEach((button) => {
-        const active = button === filterButton;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", String(active));
-      });
-      renderWork(filterButton.dataset.filter);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("dialog") && !e.target.closest("[data-close]")) return;
+    const item = e.target.closest("[data-id]");
+    if (item) { play(item.dataset.id); return; }
+    const slide = e.target.closest("[data-slide]");
+    if (slide) { show(Number(slide.dataset.slide)); startReel(); return; }
+    const f = e.target.closest("[data-cat]");
+    if (f) {
+      document.querySelectorAll(".filter").forEach((b) => b.setAttribute("aria-selected", String(b === f)));
+      renderGrid(f.dataset.cat);
     }
-
-    if (event.target.closest("[data-open-contact]")) {
-      contactModal.showModal();
-      document.body.classList.add("modal-open");
-    }
-    if (event.target.closest("[data-close-modal]")) closeModal(event.target.closest("dialog"));
-    if (event.target.closest("#site-nav a")) {
-      const link = event.target.closest("#site-nav a");
-      setActiveNav(link.getAttribute("href").slice(1));
-      nav.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    }
+    if (e.target.closest("[data-open-contact]")) open(contact);
+    if (e.target.closest("[data-close]")) close(e.target.closest("dialog"));
+    if (e.target.closest(".menu a")) { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
   });
-
-  document.querySelectorAll("dialog").forEach((modal) => {
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) closeModal(modal);
-    });
-    modal.addEventListener("close", () => {
-      if (modal === videoModal) document.getElementById("video-frame").innerHTML = "";
-      if (!document.querySelector("dialog[open]")) document.body.classList.remove("modal-open");
+  document.querySelectorAll("dialog").forEach((d) => {
+    d.addEventListener("click", (e) => { if (e.target === d) close(d); });
+    d.addEventListener("close", () => {
+      if (d === player) $("frame").innerHTML = "";
+      if (!document.querySelector("dialog[open]")) document.body.classList.remove("locked");
     });
   });
-
-  navToggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", String(open));
+  burger.addEventListener("click", () => {
+    const isOpen = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(isOpen));
   });
 
-  let navFrame = 0;
-  function syncActiveNav() {
-    const marker = window.scrollY + window.innerHeight * .34;
-    let currentSection = "";
-    navSections.forEach((section) => {
-      if (section.offsetTop <= marker) currentSection = section.id;
-    });
-    setActiveNav(currentSection);
-  }
-  window.addEventListener("scroll", () => {
-    if (navFrame) return;
-    navFrame = requestAnimationFrame(() => {
-      syncActiveNav();
-      navFrame = 0;
-    });
-  }, { passive: true });
-  window.addEventListener("resize", syncActiveNav);
-  requestAnimationFrame(syncActiveNav);
+  const targets = document.querySelectorAll(".panel-head, .grid, .modules, .code, .pipe, .systems, .terminal, .cta > *");
+  targets.forEach((el) => el.classList.add("fade"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.08 });
+    targets.forEach((el) => io.observe(el));
+  } else targets.forEach((el) => el.classList.add("in"));
 
-  const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 }) : null;
-
-  document.querySelectorAll(".reveal").forEach((element) => {
-    if (observer) observer.observe(element);
-    else element.classList.add("in-view");
-  });
-
-  document.getElementById("form-next").value = new URL("thank-you.html", window.location.href).href;
+  $("form-next").value = new URL("thank-you.html", window.location.href).href;
 })();

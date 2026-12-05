@@ -3,127 +3,143 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="rzljym is an AI Video Specialist and Video Editor making performance ads, brand stories, AI UGC, VSLs and stylized animation.">
-  <meta name="theme-color" content="#1c080e">
+  <meta name="description" content="rzljym is an AI Video Specialist and Video Editor making performance ads, brand stories, AI UGC, VSLs, AI drama and stylized animation.">
+  <meta name="theme-color" content="#14050a">
   <title>rzljym | AI Video Specialist &amp; Video Editor</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c080e'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-style='italic' text-anchor='middle' fill='%23e8d0aa'%3Erj%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314050a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23f3e7d3' stroke-width='3'/%3E%3Cpath d='M26 21l18 11-18 11z' fill='%23e05a6f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="rzljym home">
-      <span class="brand-monogram">RJ</span>
-      <span class="brand-copy"><strong>rzljym</strong><small>AI Video Specialist · Philippines</small></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-      <a href="#work">Work</a><a href="#specializations">Services</a><a href="#tools">Toolkit</a><a href="#process">Process</a><a href="#systems">Systems</a><a href="#about">About</a>
-      <button class="nav-cta" type="button" data-open-contact>Let’s work <span>↗</span></button>
+  <div class="scan" aria-hidden="true"></div>
+  <header class="appbar">
+    <a class="brand" href="#top"><span class="brand-icon">▶</span>rzljym<span class="dim">_studio</span></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#work">work</a><a href="#services">modules</a><a href="#pipeline">pipeline</a><a href="#about">whoami</a>
     </nav>
+    <div class="status"><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
+    <button class="btn btn-hot" type="button" data-open-contact>hire_me()</button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">menu</button>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="hero-copy reveal">
-        <p class="status"><span></span> Open for new projects</p>
-        <p class="hero-kicker">Human taste / AI speed</p>
-        <h1 id="hero-title"><span>Concept in.</span><span>Results out.</span><em>Cut by cut.</em></h1>
-        <p class="hero-intro">AI-driven video built with careful prompting, clear storytelling, and deliberate editing—covering performance ads, UGC, VSLs, and stylized animation.</p>
-        <div class="hero-actions"><a class="button button-coral" href="#work">See the work <span>↓</span></a><button class="button button-ghost" type="button" data-open-contact>Let’s talk</button></div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="prompt"><span class="dim">rzljym@studio:~$</span> <span id="typed"></span><span class="caret">▍</span></p>
+        <h1>I direct the AI.<br><span class="outline">I cut the story.</span></h1>
+        <p class="lede">AI video editor for brands: performance ads, UGC, VSLs, AI drama, and Pixar-style 3D. Careful prompting, clear storytelling, and edits built frame by frame.</p>
+        <div class="row">
+          <a class="btn btn-hot" href="#work">▶ play_reel</a>
+          <button class="btn btn-line" type="button" data-open-contact>send_brief →</button>
+        </div>
+        <dl class="readout">
+          <div><dt>projects</dt><dd id="count-hero">00</dd></div>
+          <div><dt>formats</dt><dd>04</dd></div>
+          <div><dt>location</dt><dd>PH · GMT+8</dd></div>
+          <div><dt>status</dt><dd class="ok">● available</dd></div>
+        </dl>
       </div>
-      <div class="hero-stage reveal" aria-label="Featured work preview">
-        <div class="neural-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="ai-interface" aria-hidden="true"><span>AI / CRAFT</span><b>SCENE 001</b><small>GENERATIVE EDIT PIPELINE</small></div>
-        <button class="stage-card stage-portrait stage-feature" type="button" data-stage="0"><img src="" alt=""><span></span></button>
-        <button class="stage-card stage-reel" type="button" data-stage="1"><img src="" alt=""><span class="stage-tag"></span><span class="stage-play">▶</span></button>
-        <button class="stage-card stage-animation" type="button" data-stage="2"><img src="" alt=""><span class="stage-tag"></span></button>
-        <div class="stage-note">The prompt is the tool.<br><strong>The edit is the signature.</strong></div>
-      </div>
-      <div class="hero-metrics reveal" aria-label="Portfolio highlights">
-        <div><strong id="hero-project-count">00</strong><span>Featured projects</span></div><div><strong>04</strong><span>Core formats</span></div><div><strong>01</strong><span>Concept-to-delivery flow</span></div><div class="metric-location"><span>Philippines</span><strong>GMT+8</strong></div>
-      </div>
-    </section>
-
-    <section class="manifesto" aria-label="Creative formats and philosophy">
-      <div class="marquee format-marquee" aria-hidden="true"><span>AI UGC ✦ VSLS ✦ SONG ADS ✦ PIXAR 3D ✦ AI DRAMA ✦ SUPPLEMENT ADS ✦ SKELETON EXPLAINERS ✦ PODCAST CLIPS ✦ CLAYMATION ✦ STATIC ADS ✦ YOUTUBE INTROS ✦ LOCAL BUSINESS ADS ✦ </span><span>AI UGC ✦ VSLS ✦ SONG ADS ✦ PIXAR 3D ✦ AI DRAMA ✦ SUPPLEMENT ADS ✦ SKELETON EXPLAINERS ✦ PODCAST CLIPS ✦ CLAYMATION ✦ STATIC ADS ✦ YOUTUBE INTROS ✦ LOCAL BUSINESS ADS ✦ </span></div>
-      <div class="manifesto-inner reveal"><p class="section-label">Creative belief</p><h2>Generate freely.<br><em>Cut with intent.</em></h2><p>AI widens the possibilities. Judgment, rhythm, and story choose what actually ships.</p></div>
-    </section>
-
-    <section class="work section" id="work" aria-labelledby="work-title">
-      <div class="section-header reveal"><div><p class="section-label">01 / Featured work</p><h2 id="work-title">See each idea<br><em>come to life.</em></h2></div><p class="section-summary" id="work-summary">Explore projects spanning performance ads, UGC, VSL storytelling, AI drama, and stylized animation.</p></div>
-      <div class="archive-header reveal"><div><span>All projects</span><strong id="project-count">00 projects</strong></div><div class="filters" id="filters" aria-label="Filter portfolio projects"></div></div>
-      <div class="work-grid" id="work-grid" aria-live="polite"></div>
-    </section>
-
-    <section class="specializations" id="specializations" aria-labelledby="specializations-title">
-      <div class="section-header reveal"><div><p class="section-label">02 / Services</p><h2 id="specializations-title">Four ways to<br><em>hold attention.</em></h2></div><p class="section-summary">Adaptable video support for brands, agencies, and teams who want modern content that still feels human.</p></div>
-      <div class="specialization-list reveal">
-        <article><span>01</span><div><h3>AI UGC &amp; Performance Ads</h3><p>Scroll-stopping social content built around a strong hook, clear product moments, and steady attention.</p></div><b>↗</b></article>
-        <article><span>02</span><div><h3>VSLs &amp; Brand Stories</h3><p>Edits led by story, with intentional structure, pacing, and an emotional build.</p></div><b>↗</b></article>
-        <article><span>03</span><div><h3>Stylized AI Animation</h3><p>Character-driven animation with expressive motion and visual worlds that stay consistent.</p></div><b>↗</b></article>
-        <article><span>04</span><div><h3>End-to-End Production</h3><p>Hands-on support from concept and prompts through editing, sound design, captions, and final delivery.</p></div><b>↗</b></article>
+      <div class="viewer">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>program_monitor · 9:16</span><span class="dim" id="viewer-file">loading…</span></div>
+        <button class="viewer-screen" type="button" id="viewer" aria-label="Play featured video">
+          <img id="viewer-img" src="" alt="">
+          <span class="safe" aria-hidden="true"></span>
+          <span class="hud hud-tl">● LIVE</span><span class="hud hud-tr" id="viewer-tc">00:00:00</span>
+          <span class="hud hud-bl" id="viewer-title"></span><span class="hud hud-br">▶ PLAY</span>
+        </button>
+        <div class="viewer-dots" id="viewer-dots"></div>
       </div>
     </section>
 
-    <section class="tool-stack section" id="tools" aria-labelledby="tools-title">
-      <div class="section-header reveal"><div><p class="section-label">03 / Toolkit</p><h2 id="tools-title">What powers<br><em>the process.</em></h2></div><p class="section-summary">A versatile set of tools for creating visuals, directing motion, and carrying each piece from idea to final export.</p></div>
-      <div class="tool-groups reveal">
-        <article><p>AI Video Generation</p><div class="tool-chips"><span>Seedance</span><span>Kling</span><span>Higgsfield</span><span>WAN</span><span>Runway</span><span>HeyGen</span></div></article>
-        <article><p>AI Image Generation</p><div class="tool-chips"><span>Nano Banana</span><span>GPT Image</span><span>Seedream</span><span>Soul</span></div></article>
-        <article><p>Video Editing</p><div class="tool-chips"><span>CapCut Pro</span></div></article>
-        <article><p>Production Platforms</p><div class="tool-chips"><span>Figma Weavy</span><span>Sunra.ai</span><span>Kie.ai</span><span>ArgoLink</span></div></article>
-        <article><p>AI Productivity</p><div class="tool-chips"><span>Claude</span><span>ChatGPT</span></div></article>
+    <section class="timeline" aria-label="Project timeline">
+      <div class="tl-head"><span>sequence_01.timeline</span><span class="dim">click a clip to play</span></div>
+      <div class="tl-ruler" id="ruler"></div>
+      <div class="tl-tracks" id="tracks"><div class="playhead" aria-hidden="true"></div></div>
+    </section>
+
+    <section class="panel" id="work">
+      <div class="panel-head">
+        <p class="path">~/rzljym/<b>work</b></p>
+        <h2>Selected renders</h2>
+        <p class="sub" id="work-sub">Projects across AI drama, animation, UGC, and VSLs.</p>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter by category"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="services">
+      <div class="panel-head">
+        <p class="path">~/rzljym/<b>modules</b></p>
+        <h2>What I build</h2>
+        <p class="sub">Video support for brands, agencies, and teams who want modern content that still feels human.</p>
+      </div>
+      <div class="modules">
+        <article><p class="tag">module.01</p><h3>AI UGC &amp; performance ads</h3><p>Creator-style ads built on a strong hook, clear product moments, and pacing that holds attention.</p></article>
+        <article><p class="tag">module.02</p><h3>VSLs &amp; brand stories</h3><p>Story-first edits with intentional structure, rhythm, and an emotional build.</p></article>
+        <article><p class="tag">module.03</p><h3>AI drama &amp; 3D animation</h3><p>Character-led scenes, from photoreal drama to Pixar-style animation, in worlds that stay consistent.</p></article>
+        <article><p class="tag">module.04</p><h3>End-to-end production</h3><p>From concept and prompts to editing, sound, captions, and a final export ready for the platform.</p></article>
+      </div>
+      <div class="code">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>stack.json</span><span></span></div>
+<pre><code><span class="p">{</span>
+  <span class="k">"video_gen"</span>: [<span class="s">"Seedance"</span>, <span class="s">"Kling"</span>, <span class="s">"Higgsfield"</span>, <span class="s">"WAN"</span>, <span class="s">"Runway"</span>, <span class="s">"HeyGen"</span>],
+  <span class="k">"image_gen"</span>: [<span class="s">"Nano Banana"</span>, <span class="s">"GPT Image"</span>, <span class="s">"Seedream"</span>, <span class="s">"Soul"</span>],
+  <span class="k">"editing"</span>:   [<span class="s">"CapCut Pro"</span>],
+  <span class="k">"platforms"</span>: [<span class="s">"Figma Weavy"</span>, <span class="s">"Sunra.ai"</span>, <span class="s">"Kie.ai"</span>, <span class="s">"ArgoLink"</span>],
+  <span class="k">"assistants"</span>: [<span class="s">"Claude"</span>, <span class="s">"ChatGPT"</span>]
+<span class="p">}</span></code></pre>
       </div>
     </section>
 
-    <section class="process" id="process" aria-labelledby="process-title">
-      <div class="process-heading reveal"><p class="section-label">04 / Process</p><h2 id="process-title">From first idea<br>to <em>final frame.</em></h2></div>
-      <div class="process-track reveal">
-        <article><span>01</span><div><small>Define</small><h3>Lock the hook</h3><p>Pin down the message, the viewer, the pacing, and the opening beat that wins attention.</p></div></article>
-        <article><span>02</span><div><small>Design</small><h3>Set the visual language</h3><p>Fix the references, characters, products, scenes, and the look that ties them together.</p></div></article>
-        <article><span>03</span><div><small>Produce</small><h3>Generate &amp; cut</h3><p>Create the footage, find the rhythm, and blend sound, captions, and motion into one piece.</p></div></article>
-        <article><span>04</span><div><small>Refine</small><h3>Polish &amp; ship</h3><p>Fix continuity, tighten the details, and export the final cut for wherever it will run.</p></div></article>
+    <section class="panel" id="pipeline">
+      <div class="panel-head">
+        <p class="path">~/rzljym/<b>pipeline</b></p>
+        <h2>Render pipeline</h2>
+        <p class="sub">A repeatable system, so characters, pacing, and style stay steady from one project to the next.</p>
+      </div>
+      <ol class="pipe">
+        <li><span class="node">01</span><h3>hook</h3><p>Pin down the message, the viewer, and the first second that earns attention.</p><small>✓ done</small></li>
+        <li><span class="node">02</span><h3>look</h3><p>Lock references, characters, products, and locations into one visual language.</p><small>✓ done</small></li>
+        <li><span class="node">03</span><h3>make</h3><p>Generate the footage, then cut it to rhythm with sound, captions, and motion.</p><small>✓ done</small></li>
+        <li><span class="node">04</span><h3>polish</h3><p>Fix continuity, sharpen details, and export the final cut for where it will run.</p><small class="run">◐ rendering</small></li>
+      </ol>
+      <div class="systems">
+        <article><p class="tag">prompt_library/</p><p>Format-specific frameworks for AI drama, Pixar-style 3D, UGC, VSLs, and brand intros keep every video consistent while leaving room for the story.</p></article>
+        <article><p class="tag">claude_skills/</p><p>Claude skills that turn one brief into scripts, scene breakdowns, and generation prompts, ready to plug into MCP-based workflows.</p></article>
       </div>
     </section>
 
-    <section class="systems section" id="systems" aria-labelledby="systems-title">
-      <div class="section-header reveal"><div><p class="section-label">05 / Systems</p><h2 id="systems-title">Powered by systems,<br><em>not luck.</em></h2></div><p class="section-summary">Reusable frameworks keep characters, pacing, and visual style steady from one project to the next.</p></div>
-      <div class="systems-grid reveal">
-        <article>
-          <p class="system-code">A / Prompt library</p>
-          <h3>A reusable starting point for every style.</h3>
-          <p>Frameworks built per format keep scenes, characters, motion, and branding aligned while still leaving space to bend the story.</p>
-          <div class="system-tags"><span>AI Drama</span><span>Pixar 3D</span><span>AI UGC</span><span>VSLs</span><span>Brand Intros</span></div>
-        </article>
-        <article>
-          <p class="system-code">B / Claude Skills</p>
-          <h3>Claude skills that plug into MCP.</h3>
-          <p>I build Claude skills that turn a brief into scripts, scene breakdowns, and generation prompts—ready to connect to MCP-based workflows.</p>
-          <div class="system-tags"><span>Claude Skills</span><span>MCP-ready</span><span>Brief → Script</span><span>Scene Breakdowns</span></div>
-        </article>
+    <section class="panel" id="about">
+      <div class="terminal">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>terminal — whoami</span><span></span></div>
+        <div class="term-body">
+          <p><span class="dim">$</span> whoami</p>
+          <p class="out big">rzljym <span class="dim">// AI video specialist &amp; editor</span></p>
+          <p><span class="dim">$</span> cat about.txt</p>
+          <p class="out">I turn loose ideas into a clear visual direction. I work where storytelling, performance, and AI meet: testing hooks, building scenes, and tightening each cut until the message lands.</p>
+          <p class="out">My favorite part is figuring out how a video should feel: what grabs attention, what keeps the story moving, and which small details make it believable.</p>
+          <p><span class="dim">$</span> ls ./details</p>
+          <p class="out ls"><span>based_in=Philippines</span><span>best_fit=brands,agencies,content_teams</span><span>style=collaborative,detail_obsessed</span></p>
+          <p><span class="dim">$</span> <span class="caret">▍</span></p>
+        </div>
       </div>
-      <div class="system-metrics reveal"><div><strong>12</strong><span>Video formats</span></div><div><strong>1 brief</strong><span>Script, scenes &amp; prompts</span></div><div><strong>MCP</strong><span>Connects to your stack</span></div></div>
     </section>
 
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="about-image reveal"><div class="about-mark" aria-hidden="true"><strong>rzljym</strong><small>AI Video Specialist</small></div><div class="about-stamp"><span>AI</span><span>CUT</span><span>STORY</span></div></div>
-      <div class="about-copy reveal"><p class="section-label">06 / About rzljym</p><h2 id="about-title">Direction first.<br><em>Frames second.</em></h2><p class="about-lead">I’m rzljym, a video editor who loves taking loose ideas and giving them a clear visual direction. My work sits where storytelling, performance, and AI meet—testing hooks, building scenes, and tightening every cut until the message hits.</p><p>What I enjoy most is figuring out how a video should feel: what grabs attention, what keeps the story going, and which small details make the final piece believable and unique.</p><div class="about-details"><div><span>Based in</span><strong>Philippines</strong></div><div><span>Best fit</span><strong>Brands, agencies &amp; content teams</strong></div><div><span>Working style</span><strong>Collaborative &amp; detail-obsessed</strong></div></div></div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-signal" aria-hidden="true">LET’S BRING IT TO LIFE · LET’S BRING IT TO LIFE ·</div>
-      <div class="contact-inner reveal"><p class="section-label">07 / Contact</p><h2 id="contact-title">Got an idea?<br><em>Let’s set it in motion.</em></h2><p>Send over the concept, the goal, or a rough brief—I’ll help map out what comes next.</p><button class="button button-dark" type="button" data-open-contact>Start a project <span>↗</span></button><div class="contact-links"><a href="mailto:jaymerezzelfaye@gmail.com">Email</a></div></div>
+    <section class="cta" id="contact">
+      <p class="path">~/rzljym/<b>contact</b></p>
+      <h2>Ready to render<br>your next idea?</h2>
+      <p>Send the concept, the goal, or a rough brief, and I’ll help shape the next step.</p>
+      <div class="row center"><button class="btn btn-hot" type="button" data-open-contact>start_project() →</button><a class="btn btn-line" href="mailto:jaymerezzelfaye@gmail.com">jaymerezzelfaye@gmail.com</a></div>
     </section>
   </main>
 
-  <footer><a class="footer-brand" href="#top">rzljym / 2026</a><p>AI Video Specialist &amp; Video Editor</p><a href="#top">Back to top ↑</a></footer>
+  <footer class="foot"><span>© 2026 rzljym</span><span class="dim">// built frame by frame</span><a href="#top">↑ back_to_top</a></footer>
 
-  <dialog class="modal video-modal" id="video-modal" aria-labelledby="video-title"><div class="modal-shell"><button class="modal-close" type="button" data-close-modal aria-label="Close video">×</button><div class="video-frame" id="video-frame"></div><div class="video-meta"><p id="video-category"></p><h2 id="video-title"></h2><p id="video-description"></p><a id="video-source" href="#" target="_blank" rel="noopener noreferrer">Watch on Google Drive ↗</a></div></div></dialog>
+  <dialog class="modal" id="player" aria-labelledby="player-title"><div class="modal-win player"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span id="player-file">clip.mp4</span><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="player-body"><div class="frame" id="frame"></div><div class="meta"><p class="tag" id="player-cat"></p><h3 id="player-title"></h3><p id="player-desc"></p><a id="player-link" href="#" target="_blank" rel="noopener noreferrer">open_in_drive ↗</a></div></div></div></dialog>
 
-  <dialog class="modal contact-modal" id="contact-modal" aria-labelledby="contact-modal-title"><div class="modal-shell contact-shell"><button class="modal-close" type="button" data-close-modal aria-label="Close contact form">×</button><p class="section-label">Let’s start talking</p><h2 id="contact-modal-title">Tell me what you have in mind.</h2><form action="https://formsubmit.co/jaymerezzelfaye@gmail.com" method="POST" id="contact-form"><input type="hidden" name="_subject" value="New portfolio inquiry (rzljym)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" id="form-next" value=""><div class="form-grid"><label><span>Name</span><input type="text" name="name" autocomplete="name" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label></div><div class="form-grid"><label><span>Company / Brand</span><input type="text" name="company" autocomplete="organization"></label><label><span>Project type</span><select name="project_type" required><option value="" selected disabled>Choose one</option><option>AI UGC / Performance Ad</option><option>VSL / Brand Story</option><option>Stylized Animation</option><option>End-to-End Production</option><option>Something else</option></select></label></div><label><span>Message</span><textarea name="message" rows="5" required placeholder="A quick brief, your timeline, and what you need..."></textarea></label><button class="button button-coral" type="submit">Send my brief <span>↗</span></button><p class="form-note">Your first message may trigger a one-time FormSubmit activation email.</p></form></div></dialog>
+  <dialog class="modal" id="contact-sheet" aria-labelledby="contact-title"><div class="modal-win form-win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>new_project.form</span><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="form-body"><h3 id="contact-title">Tell me what you have in mind.</h3><form action="https://formsubmit.co/jaymerezzelfaye@gmail.com" method="POST"><input type="hidden" name="_subject" value="New portfolio inquiry (rzljym)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" id="form-next" value=""><div class="two"><label>name<input type="text" name="name" autocomplete="name" required></label><label>email<input type="email" name="email" autocomplete="email" required></label></div><div class="two"><label>brand<input type="text" name="company" autocomplete="organization"></label><label>project_type<select name="project_type" required><option value="" selected disabled>choose one</option><option>AI UGC / Performance Ad</option><option>VSL / Brand Story</option><option>AI Drama / 3D Animation</option><option>End-to-End Production</option><option>Something else</option></select></label></div><label>message<textarea name="message" rows="5" required placeholder="A quick brief, your timeline, and what you need..."></textarea></label><button class="btn btn-hot" type="submit">send_brief() →</button><p class="small">Your first message may trigger a one-time FormSubmit activation email.</p></form></div></div></dialog>
 
-  <script src="portfolio-data.js?v=1"></script><script src="featured-data.js?v=1"></script><script src="script.js?v=1"></script>
+  <script src="portfolio-data.js?v=3"></script><script src="featured-data.js?v=3"></script><script src="script.js?v=3"></script>
 </body>
 </html>
