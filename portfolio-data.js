@@ -1,5 +1,29 @@
 window.portfolioProjects = [
   {
+    "id": "vitalkraut-pj4",
+    "title": "Vitalkraut Animated Story — PJ4",
+    "originalName": "final pj4 vitalkraut.mp4",
+    "category": "Animation",
+    "subcategory": "Product Story",
+    "source": "Google Drive",
+    "fileId": "1j8AG5NRNgOyTD-aH4NomyjpXCSAKm5ak",
+    "thumbnail": "https://lh3.googleusercontent.com/d/1j8AG5NRNgOyTD-aH4NomyjpXCSAKm5ak=w1080",
+    "alt": "Illustrated woman in a red gown twirling in front of a gold mirror",
+    "description": "An illustrated, storybook-style product story for Vitalkraut with a soft vintage palette and a feel-good finish."
+  },
+  {
+    "id": "vitalkraut-pj3-lymphatic",
+    "title": "Vitalkraut 3D Story — PJ3 Lymphatic Drainage",
+    "originalName": "pj3_lymphaticDrainage.mp4",
+    "category": "Animation",
+    "subcategory": "Product Story",
+    "source": "Google Drive",
+    "fileId": "1Gekh9IDItgJpxAzBG24WxxslwLfn92tl",
+    "thumbnail": "https://lh3.googleusercontent.com/d/1Gekh9IDItgJpxAzBG24WxxslwLfn92tl=w1080",
+    "alt": "3D animated woman at a microphone on a lit stage, holding up shapewear",
+    "description": "A Pixar-style 3D story for Vitalkraut about lymphatic drainage, with a bold stage-show hook and a warm, cinematic look."
+  },
+  {
     "id": "vitalkraut-drama-pj2",
     "title": "Vitalkraut 3D Story — PJ2",
     "originalName": "PJ 2_VITALKRAUT.mp4",
