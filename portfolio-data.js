@@ -1,5 +1,17 @@
 window.portfolioProjects = [
   {
+    "id": "bw-lymphatic-drainage",
+    "title": "Black & White Animation — Lymphatic Drainage",
+    "originalName": "BnW Animation for lymphatic drainage.mp4",
+    "category": "Animation",
+    "subcategory": "Product Story",
+    "source": "Google Drive",
+    "fileId": "1FL-jkWjwWgqCgKQQ1EUrNTf8K6mH19j4",
+    "thumbnail": "https://lh3.googleusercontent.com/d/1FL-jkWjwWgqCgKQQ1EUrNTf8K6mH19j4=w1080",
+    "alt": "Black-and-white cartoon woman looking at a swollen foot sculpture under a spotlight",
+    "description": "A vintage black-and-white cartoon about lymphatic drainage, with a classic hand-drawn look and a playful spotlight reveal."
+  },
+  {
     "id": "vitalkraut-pj4",
     "title": "Vitalkraut Animated Story — PJ4",
     "originalName": "final pj4 vitalkraut.mp4",
