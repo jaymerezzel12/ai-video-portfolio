@@ -1,5 +1,17 @@
 window.portfolioProjects = [
   {
+    "id": "vitalkraut-pj6",
+    "title": "Vitalkraut Blocky 3D Story — PJ6",
+    "originalName": "pj 6 v.mp4",
+    "category": "Animation",
+    "subcategory": "Product Story",
+    "source": "Google Drive",
+    "fileId": "1yPo7l24Sx7j9x83GfX2OUqDHOpyYrXO0",
+    "thumbnail": "https://lh3.googleusercontent.com/d/1yPo7l24Sx7j9x83GfX2OUqDHOpyYrXO0=w1080",
+    "alt": "Blocky 3D animated nurse sitting on a bed at night, rubbing her ankle, with a German caption",
+    "description": "A German-language story for Vitalkraut in a blocky, voxel-style 3D look, with warm night-time lighting and on-screen captions."
+  },
+  {
     "id": "bw-lymphatic-drainage",
     "title": "Black & White Animation — Lymphatic Drainage",
     "originalName": "BnW Animation for lymphatic drainage.mp4",
